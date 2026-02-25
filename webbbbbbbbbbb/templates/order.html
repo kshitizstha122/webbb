@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Order | UrbanStyle</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<nav>
+    <h1>UrbanStyle</h1>
+    <ul>
+        <li><a href="index.html">Home</a></li>
+        <li><a href="products.html">Products</a></li>
+    </ul>
+</nav>
+
+<div class="container order-section">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+
+    <div class="order-summary">
+        <h3 id="grand-total">Grand Total: $0</h3>
+        <a href="checkout.html" class="btn">Proceed to Checkout</a>
+    </div>
+</div>
+
+<script>
+// ------------- Display Cart Items -------------
+function renderCart(){
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    let cartContainer = document.getElementById('cart-items');
+    cartContainer.innerHTML = '';
+
+    let total = 0;
+
+    cart.forEach((item, index) => {
+        let itemTotal = item.price * item.quantity;
+        total += itemTotal;
+
+        let div = document.createElement('div');
+        div.className = 'order-item';
+        div.innerHTML = `
+            <img src="${item.image}" alt="${item.name}">
+            <div class="order-details">
+                <h3>${item.name}</h3>
+                <p>Quantity: ${item.quantity}</p>
+                <p>Price: $${item.price}</p>
+                <p>Total: $${itemTotal}</p>
+            </div>
+            <button class="btn" onclick="removeItem(${index})">Remove</button>
+        `;
+        cartContainer.appendChild(div);
+    });
+
+    document.getElementById('grand-total').innerText = 'Grand Total: $' + total;
+}
+
+// ------------- Remove Item -------------
+function removeItem(index){
+    let cart = JSON.parse(localStorage.getItem('cart')) || [];
+    cart.splice(index,1);
+    localStorage.setItem('cart', JSON.stringify(cart));
+    renderCart();
+}
+
+// Call renderCart on page load
+renderCart();
+</script>
+
+</body>
+</html>
